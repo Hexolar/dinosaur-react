@@ -1,0 +1,157 @@
+/* Krāsas vienuviet: ja gribi citu izskatu, maini tikai šeit */
+:root {
+  --bg: #f6f4ef;
+  --text: #1f2a24;
+  --muted: #5f6b64;
+  --green: #1f4d3a;
+  --green-dark: #153629;
+  --green-light: #e4eee8;
+  --card: #ffffff;
+  --border: #e3e0d8;
+  --radius: 14px;
+
+  /* Periodu krāsas */
+  --triass: #b45f2b;
+  --jura: #2f6f8f;
+  --krits: #7a4a8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Ritjosla vienmēr ir vietā, tāpēc lapa nekustas */
+html {
+  overflow-y: scroll;
+}
+
+/* Pielāgota ritjosla (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--green-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border-radius: 0; /* asi stūri */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-light);
+}
+
+/* Firefox neatbalsta iepriekšējo, tāpēc tam ir savs variants */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff var(--green-dark);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Lapas augša */
+.hero {
+  position: relative;
+  overflow: hidden; /* paslēpj izplūduma malas */
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+  background: var(--green-dark); /* rezerves krāsa, kamēr attēls ielādējas */
+}
+
+/* Fona attēls: aptumšots un izplūdis */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(10, 30, 20, 0.55), rgba(10, 30, 20, 0.55)),
+    url('./assets/giganotozaurs.png');
+  background-size: cover;
+  background-position: center 40%;
+  filter: blur(4px);
+  transform: scale(1.05); /* neļauj izplūdumam atstāt gaišas malas */
+}
+
+/* Teksts paliek virs fona */
+.hero > * {
+  position: relative;
+}
+
+/* Saturs */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* Perioda filtrs */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 8px 22px;
+  font-size: 1rem;
+  color: var(--green);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-btn:hover {
+  background: var(--green-light);
+}
+
+.filter-btn.active {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* Kartīšu režģis */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.message {
+  text-align: center;
+  color: var(--muted);
+}
+
+.footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Telefonam */
+@media (max-width: 500px) {
+  .hero {
+    padding: 44px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
