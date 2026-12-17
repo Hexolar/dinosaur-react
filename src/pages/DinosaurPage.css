@@ -1,0 +1,79 @@
+.back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+  }
+  
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  
+  .detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  
+  /* Attēls tiek rādīts pilnībā, nekas netiek nogriezts */
+  .detail-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  .detail-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    font-size: 4rem;
+    background: #e9e6dd;
+    border-radius: var(--radius);
+  }
+  
+  .tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  
+  .tag {
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    background: var(--green);
+    border-radius: 999px;
+  }
+  
+  .tag[data-period='Triass'] { background: var(--triass); }
+  .tag[data-period='Jura']   { background: var(--jura); }
+  .tag[data-period='Krīts']  { background: var(--krits); }
+  
+  .tag-diet {
+    color: var(--green);
+    background: var(--green-light);
+  }
+  
+  .detail-info h2 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+  }
+  
+  .detail-info p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+  
+  /* Telefonam: attēls un teksts vienā kolonnā */
+  @media (max-width: 700px) {
+    .detail {
+      grid-template-columns: 1fr;
+    }
+  }

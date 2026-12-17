@@ -76,11 +76,11 @@ body {
   inset: 0;
   background-image:
     linear-gradient(rgba(10, 30, 20, 0.55), rgba(10, 30, 20, 0.55)),
-    url('./assets/giganotozaurs.png');
+    var(--hero-image, url('./assets/giganotozaurs.png'));
   background-size: cover;
   background-position: center 40%;
   filter: blur(4px);
-  transform: scale(1.05); /* neļauj izplūdumam atstāt gaišas malas */
+  transform: scale(1.05);
 }
 
 /* Teksts paliek virs fona */

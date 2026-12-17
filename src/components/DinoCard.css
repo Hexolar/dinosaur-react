@@ -7,6 +7,8 @@
     overflow: hidden; /* attēla stūri seko kartītes noapaļojumam */
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
   }
   
   .card:hover {
